@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية بابا أمين العالي — أتعلم مع الحروف الهجائية</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #eab308;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0b1220, #172554);
+      border-bottom: 2px solid var(--gold);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+    .top-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    h1 { margin: 0; font-size: 1.25rem; color: var(--gold); }
+    .sub { font-size: 0.9rem; color: var(--muted); }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    .btn {
+      background: var(--gold);
+      color: #0f172a;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn.secondary { background: var(--card); color: var(--text); border: 1px solid rgba(255,255,255,.2); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .letter-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .15s, border-color .15s;
+    }
+    .letter-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .letter-card.done { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+    .glyph { font-size: 2.2rem; font-weight: 800; color: var(--gold); }
+    .box {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+    .form-chip {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .form-chip strong { display: block; font-size: 1.5rem; color: var(--accent); }
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .choice {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .choice.ok { background: rgba(34,197,94,.22); border-color: var(--ok); }
+    .choice.err { background: rgba(239,68,68,.22); border-color: var(--err); }
+    .feedback { margin-top: 12px; font-weight: 700; min-height: 28px; }
+    select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1>أكاديمية بابا أمين العالي — أتعلم مع الحروف الهجائية</h1>
+        <div class="sub">تدريبات ومسابقات تأسيسية (حركات • مدود • سكون • شدة • لام شمسية وقمرية)</div>
+      </div>
+      <div class="stats">
+        <span class="pill">النقاط: <strong id="score">0</strong></span>
+        <span class="pill">المتقن: <strong id="masteredCount">0</strong>/28</span>
+        <button class="btn secondary" id="soundToggle" type="button">الصوت: يعمل</button>
+        <a class="btn" href="https://wa.me/966565903388" target="_blank" rel="noopener">واتساب الأكاديمية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs">
+      <button class="tab active" data-tab="letters">لوحة الحروف</button>
+      <button class="tab" data-tab="lab">مختبر المقاطع</button>
+      <button class="tab" data-tab="quiz">ساحة المسابقات</button>
+      <button class="tab" data-tab="review">مراجعة الملف</button>
+    </div>
+
+    <section id="letters" class="panel active">
+      <div class="box" id="detailBox">
+        <div class="top-bar">
+          <div>
+            <strong id="detailTitle">اختر حرفًا للبدء</strong>
+            <div class="sub" id="detailPage">صفحة الملف: —</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn secondary" id="speakDetail" type="button">نطق الحرف</button>
+            <button class="btn" id="markDone" type="button">تحديد كمتقن</button>
+          </div>
+        </div>
+        <div class="forms" id="detailForms"></div>
+      </div>
+      <div class="grid" id="lettersGrid"></div>
+    </section>
+
+    <section id="lab" class="panel">
+      <div class="box">
+        <h2>مختبر تركيب المقاطع والحروف</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+          <select id="labLetter"></select>
+          <select id="labType">
+            <option value="fatha">فتحة قصيرة</option>
+            <option value="damma">ضمة قصيرة</option>
+            <option value="kasra">كسرة قصيرة</option>
+            <option value="alif">مد بالألف</option>
+            <option value="waw">مد بالواو</option>
+            <option value="ya">مد بالياء</option>
+            <option value="sukoon">مقطع ساكن (بِـ + حرفْ)</option>
+            <option value="shadda">مشدد مفتوح</option>
+          </select>
+          <button class="btn" id="labSpeak" type="button">استمع للمقطع</button>
+        </div>
+        <div id="labResult" style="font-size:3rem;font-weight:800;color:var(--gold);text-align:center;padding:18px;background:var(--card-2);border-radius:14px;"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <div class="box">
+        <div class="top-bar">
+          <h2>ساحة المسابقات التأسيسية</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="quizMode">
+              <option value="harakat">تمييز الحركات والمدود</option>
+              <option value="sukoon_shadda">صائد السكون والشدة</option>
+              <option value="lam">اللام الشمسية والقمرية</option>
+            </select>
+            <button class="btn" id="nextQuestion" type="button">سؤال جديد</button>
+          </div>
+        </div>
+        <div id="questionPrompt" style="font-size:1.35rem;margin-top:14px;font-weight:700;"></div>
+        <div class="choices" id="choices"></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </section>
+
+    <section id="review" class="panel">
+      <div class="box">
+        <h2>فهرس مراجعة ملف «أتعلم مع الحروف الهجائية»</h2>
+        <p class="sub">إعداد: أ/ إبراهيم الشمري • تصميم: علوة السهيمي — الترقيم تقريبي حسب صفحات الملف المرفق (29 صفحة).</p>
+        <div id="reviewList" class="grid"></div>
+        <div style="margin-top:14px;">
+          <button class="btn secondary" id="resetProgress" type="button">إعادة ضبط التقدم</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LETTERS = [
+      { ch:"ب", name:"الباء", page:3, f:"بَ", d:"بُ", k:"بِ", a:"بَا", w:"بُو", y:"بِي", sk:"لَبْ", sh:"لَبَّ", ex:"بَيْتٌ" },
+      { ch:"ت", name:"التاء", page:4, f:"تَ", d:"تُ", k:"تِ", a:"تَا", w:"تُو", y:"تِي", sk:"مَتْ", sh:"بَتَّ", ex:"تَاجٌ" },
+      { ch:"ث", name:"الثاء", page:5, f:"ثَ", d:"ثُ", k:"ثِ", a:"ثَا", w:"ثُو", y:"ثِي", sk:"نَثْ", sh:"بَثَّ", ex:"ثَوْبٌ" },
+      { ch:"ج", name:"الجيم", page:6, f:"جَ", d:"جُ", k:"جِ", a:"جَا", w:"جُو", y:"جِي", sk:"نَجْ", sh:"فَجَّ", ex:"جَبَلٌ" },
+      { ch:"ح", name:"الحاء", page:7, f:"حَ", d:"حُ", k:"حِ", a:"حَا", w:"حُو", y:"حِي", sk:"مَحْ", sh:"صَحَّ", ex:"حَقْلٌ" },
+      { ch:"خ", name:"الخاء", page:8, f:"خَ", d:"خُ", k:"خِ", a:"خَا", w:"خُو", y:"خِي", sk:"نَخْ", sh:"ضَخَّ", ex:"خُبْزٌ" },
+      { ch:"د", name:"الدال", page:9, f:"دَ", d:"دُ", k:"دِ", a:"دَا", w:"دُو", y:"دِي", sk:"نَدْ", sh:"مَدَّ", ex:"دَارٌ" },
+      { ch:"ذ", name:"الذال", page:10, f:"ذَ", d:"ذُ", k:"ذِ", a:"ذَا", w:"ذُو", y:"ذِي", sk:"خَذْ", sh:"لَذَّ", ex:"ذَهَبٌ" },
+      { ch:"ر", name:"الراء", page:11, f:"رَ", d:"رُ", k:"رِ", a:"رَا", w:"رُو", y:"رِي", sk:"مَرْ", sh:"بَرَّ", ex:"رُمَّانٌ" },
+      { ch:"ز", name:"الزاي", page:12, f:"زَ", d:"زُ", k:"زِ", a:"زَا", w:"زُو", y:"زِي", sk:"سَزْ", sh:"هَزَّ", ex:"زَهْرَةٌ" },
+      { ch:"س", name:"السين", page:13, f:"سَ", d:"سُ", k:"سِ", a:"سَا", w:"سُو", y:"سِي", sk:"نَسْ", sh:"حَسَّ", ex:"سَمَكٌ" },
+      { ch:"ش", name:"الشين", page:14, f:"شَ", d:"شُ", k:"شِ", a:"شَا", w:"شُو", y:"شِي", sk:"غَشْ", sh:"رَشَّ", ex:"شَمْسٌ" },
+      { ch:"ص", name:"الصاد", page:15, f:"صَ", d:"صُ", k:"صِ", a:"صَا", w:"صُو", y:"صِي", sk:"نَصْ", sh:"لَصَّ", ex:"صَقْرٌ" },
+      { ch:"ض", name:"الضاد", page:16, f:"ضَ", d:"ضُ", k:"ضِ", a:"ضَا", w:"ضُو", y:"ضِي", sk:"نَضْ", sh:"مَضَّ", ex:"ضَوْءٌ" },
+      { ch:"ط", name:"الطاء", page:17, f:"طَ", d:"طُ", k:"طِ", a:"طَا", w:"طُو", y:"طِي", sk:"نَطْ", sh:"مَطَّ", ex:"طَيْرٌ" },
+      { ch:"ظ", name:"الظاء", page:18, f:"ظَ", d:"ظُ", k:"ظِ", a:"ظَا", w:"ظُو", y:"ظِي", sk:"نَظْ", sh:"ظَلَّ", ex:"ظَرْفٌ" },
+      { ch:"ع", name:"العين", page:19, f:"عَ", d:"عُ", k:"عِ", a:"عَا", w:"عُو", y:"عِي", sk:"مَعْ", sh:"دَعَّ", ex:"عَيْنٌ" },
+      { ch:"غ", name:"الغين", page:20, f:"غَ", d:"غُ", k:"غِ", a:"غَا", w:"غُو", y:"غِي", sk:"بَغْ", sh:"صَغَّ", ex:"غَيْمٌ" },
+      { ch:"ف", name:"الفاء", page:21, f:"فَ", d:"فُ", k:"فِ", a:"فَا", w:"فُو", y:"فِي", sk:"نَفْ", sh:"رَفَّ", ex:"فِيلٌ" },
+      { ch:"ق", name:"القاف", page:22, f:"قَ", d:"قُ", k:"قِ", a:"قَا", w:"قُو", y:"قِي", sk:"نَقْ", sh:"رَقَّ", ex:"قَلَمٌ" },
+      { ch:"ك", name:"الكاف", page:23, f:"كَ", d:"كُ", k:"كِ", a:"كَا", w:"كُو", y:"كِي", sk:"مَكْ", sh:"شَكَّ", ex:"كِتَابٌ" },
+      { ch:"ل", name:"اللام", page:24, f:"لَ", d:"لُ", k:"لِ", a:"لَا", w:"لُو", y:"لِي", sk:"هَلْ", sh:"حَلَّ", ex:"لَيْلٌ" },
+      { ch:"م", name:"الميم", page:25, f:"مَ", d:"مُ", k:"مِ", a:"مَا", w:"مُو", y:"مِي", sk:"نَمْ", sh:"لَمَّ", ex:"مَاءٌ" },
+      { ch:"ن", name:"النون", page:26, f:"نَ", d:"نُ", k:"نِ", a:"نَا", w:"نُو", y:"نِي", sk:"مَنْ", sh:"سَنَّ", ex:"نَجْمٌ" },
+      { ch:"هـ", name:"الهاء", page:27, f:"هَ", d:"هُ", k:"هِ", a:"هَا", w:"هُو", y:"هِي", sk:"مَهْ", sh:"هَزَّ", ex:"هِلَالٌ" },
+      { ch:"و", name:"الواو", page:28, f:"وَ", d:"وُ", k:"وِ", a:"وَا", w:"وُو", y:"وِي", sk:"مَوْ", sh:"وَدَّ", ex:"وَرْدٌ" },
+      { ch:"ي", name:"الياء", page:29, f:"يَ", d:"يُ", k:"يِ", a:"يَا", w:"يُو", y:"يِي", sk:"مَيْ", sh:"يَمَّ", ex:"يَدٌ" },
+      { ch:"ء", name:"الهمزة", page:29, f:"أَ", d:"أُ", k:"إِ", a:"آ", w:"أُو", y:"إِي", sk:"رَأْ", sh:"تَأَّ", ex:"أَسَدٌ" }
+    ];
+
+    const STORAGE_KEY = "baba_ameen_letters_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"score":0,"done":[]}');
+    let soundOn = true;
+    let currentLetter = LETTERS[0];
+    let currentAnswer = null;
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      document.getElementById("score").textContent = state.score;
+      document.getElementById("masteredCount").textContent = state.done.length;
+    }
+
+    function speak(text) {
+      if (!soundOn || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-SA";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    function tone(ok) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = ok ? "triangle" : "sawtooth";
+        o.frequency.value = ok ? 660 : 220;
+        g.gain.value = 0.08;
+        o.connect(g); g.connect(ctx.destination);
+        o.start();
+        o.stop(ctx.currentTime + (ok ? 0.18 : 0.25));
+      } catch (_) {}
+    }
+
+    function renderLetters() {
+      const grid = document.getElementById("lettersGrid");
+      const review = document.getElementById("reviewList");
+      const sel = document.getElementById("labLetter");
+      grid.innerHTML = "";
+      review.innerHTML = "";
+      sel.innerHTML = "";
+
+      LETTERS.forEach((item) => {
+        const isDone = state.done.includes(item.ch);
+        const card = document.createElement("div");
+        card.className = "letter-card" + (isDone ? " done" : "");
+        card.innerHTML = `<div class="glyph">${item.f}</div><div>${item.name}</div><div class="sub">ص ${item.page}</div>`;
+        card.onclick = () => selectLetter(item);
+        grid.appendChild(card);
+
+        const r = document.createElement("div");
+        r.className = "letter-card" + (isDone ? " done" : "");
+        r.innerHTML = `<div class="glyph">${item.ch}</div><div>${item.ex}</div><div class="sub">صفحة ${item.page}</div>`;
+        r.onclick = () => {
+          document.querySelector('[data-tab="letters"]').click();
+          selectLetter(item);
+        };
+        review.appendChild(r);
+
+        const opt = document.createElement("option");
+        opt.value = item.ch;
+        opt.textContent = `${item.name} (${item.f})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function selectLetter(item) {
+      currentLetter = item;
+      document.getElementById("detailTitle").textContent = `حرف ${item.name} — مثال: ${item.ex}`;
+      document.getElementById("detailPage").textContent = `صفحة الملف: ${item.page}`;
+      const forms = [
+        ["فتحة", item.f], ["ضمة", item.d], ["كسرة", item.k],
+        ["مد ألف", item.a], ["مد واو", item.w], ["مد ياء", item.y],
+        ["ساكن", item.sk], ["مشدد", item.sh]
+      ];
+      const box = document.getElementById("detailForms");
+      box.innerHTML = "";
+      forms.forEach(([label, val]) => {
+        const div = document.createElement("div");
+        div.className = "form-chip";
+        div.innerHTML = `<span class="sub">${label}</span><strong>${val}</strong>`;
+        div.onclick = () => speak(val);
+        box.appendChild(div);
+      });
+      speak(item.name);
+    }
+
+    function updateLab() {
+      const ch = document.getElementById("labLetter").value;
+      const type = document.getElementById("labType").value;
+      const item = LETTERS.find(x => x.ch === ch) || LETTERS[0];
+      const map = { fatha: item.f, damma: item.d, kasra: item.k, alif: item.a, waw: item.w, ya: item.y, sukoon: item.sk, shadda: item.sh };
+      const res = map[type] || item.f;
+      document.getElementById("labResult").textContent = res;
+      return res;
+    }
+
+    function buildQuestion() {
+      const mode = document.getElementById("quizMode").value;
+      const fb = document.getElementById("feedback");
+      const choicesEl = document.getElementById("choices");
+      fb.textContent = "";
+      choicesEl.innerHTML = "";
+
+      const item = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+      let prompt = "";
+      let options = [];
+
+      if (mode === "sukoon_shadda") {
+        const useShadda = Math.random() > 0.5;
+        prompt = useShadda ? "اختر المقطع المشدد الصحيح:" : "اختر المقطع الساكن الصحيح:";
+        currentAnswer = useShadda ? item.sh : item.sk;
+        const pool = LETTERS.filter(x => x.ch !== item.ch).sort(() => Math.random() - 0.5).slice(0, 3);
+        options = [currentAnswer, ...pool.map(x => useShadda ? x.sk : x.sh)];
+      } else if (mode === "lam") {
+        const sun = ["ت","ث","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ل","ن"].includes(item.ch);
+        prompt = `كلمة (الـ${item.f}...) تُصنّف كـ:`;
+        currentAnswer = sun ? "لام شمسية" : "لام قمرية";
+        options = ["لام شمسية", "لام قمرية"];
+      } else {
+        const kinds = [["الفتحة", item.f], ["الضمة", item.d], ["الكسرة", item.k], ["مد الألف", item.a]];
+        const pick = kinds[Math.floor(Math.random() * kinds.length)];
+        prompt = `اختر صورة ${pick[0]} لحرف ${item.name}:`;
+        currentAnswer = pick[1];
+        options = [...new Set([pick[1], item.f, item.d, item.k, item.a, item.w])].slice(0, 4);
+        if (options.length < 4) {
+          LETTERS.slice(0, 4).forEach(x => { if (options.length < 4 && !options.includes(x.f)) options.push(x.f); });
+        }
+      }
+
+      options = [...new Set(options)].sort(() => Math.random() - 0.5);
+      document.getElementById("questionPrompt").textContent = prompt;
+      speak(prompt);
+
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const ok = opt === currentAnswer;
+          btn.classList.add(ok ? "ok" : "err");
+          tone(ok);
+          if (ok) {
+            state.score += 10;
+            fb.textContent = "أحسنت! إجابة صحيحة (+10 نقاط)";
+            save();
+          } else {
+            fb.textContent = `محاولة جيدة، الإجابة الصحيحة: ${currentAnswer}`;
+          }
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+        if (tab.dataset.tab === "quiz") buildQuestion();
+      };
+    });
+
+    document.getElementById("speakDetail").onclick = () => speak(currentLetter.name);
+    document.getElementById("markDone").onclick = () => {
+      if (!state.done.includes(currentLetter.ch)) {
+        state.done.push(currentLetter.ch);
+        state.score += 5;
+        save();
+        renderLetters();
+      }
+    };
+    document.getElementById("labLetter").onchange = updateLab;
+    document.getElementById("labType").onchange = updateLab;
+    document.getElementById("labSpeak").onclick = () => speak(updateLab());
+    document.getElementById("nextQuestion").onclick = buildQuestion;
+    document.getElementById("quizMode").onchange = buildQuestion;
+    document.getElementById("soundToggle").onclick = (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "الصوت: يعمل" : "الصوت: مكتوم";
+    };
+    document.getElementById("resetProgress").onclick = () => {
+      state = { score: 0, done: [] };
+      save();
+      renderLetters();
+    };
+
+    save();
+    renderLetters();
+    selectLetter(LETTERS[0]);
+    updateLab();
+  </script>
+</body>
+</html>
